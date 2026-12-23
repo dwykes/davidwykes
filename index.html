@@ -377,7 +377,7 @@ header .home{font-size:17px;line-height:1}
 .side>p,.pitch,.how .tx,.car .bl,.copy,.prose{letter-spacing:0!important;font-weight:400}
 .pitch{line-height:1.25}.how .tx,.car .bl,.copy{line-height:1.35}.prose{line-height:1.3}.side>p{line-height:1.35}
 </style>
-<script src="projects.js?v=deaec733"></script>
+<script src="projects.js?v=19b7f881"></script>
 <script>
 const ERAS={sbx:'Starbucks',cli:'Clients and startups',oth:'Other'};
 const CATS={places:'Places',things:'Things',brands:'Brands',strategies:'Strategies',interactions:'Interactions'};
@@ -385,9 +385,11 @@ const P=window.PROJECTS;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const pic=s=>/\.gif$/.test(s)?'img/'+(RMQ?s.replace('.gif','-still.jpg'):s):'img/'+s+'.jpg';
+// bump IV when a picture file is replaced, so browsers fetch the new one
+const IV='?i=1';
+const pic=s=>/\.gif$/.test(s)?'img/'+(RMQ?s.replace('.gif','-still.jpg'):s):'img/'+s+'.jpg'+IV;
 const img=(src,alt,d,cls)=>`<div class="ph rv ${cls||''}" data-k="${src}" style="aspect-ratio:${d[0]}/${d[1]}"><img src="${pic(src)}" alt="${esc(alt)}" loading="lazy"></div>`;
-const cover=(p,r)=>`<div class="ph rv${p.lock?' locked':''}" data-k="c-${p.id}${r?'-p':''}" style="aspect-ratio:${r||p.cd[0]+'/'+p.cd[1]}">${p.lock?'<span class="lock">Confidential</span>':''}<img src="img/${p.cv}.jpg" alt="${esc(p.lock?'Blurred preview of a confidential project':p.c+' '+p.t)}" loading="lazy"></div>`;
+const cover=(p,r)=>`<div class="ph rv${p.lock?' locked':''}" data-k="c-${p.id}${r?'-p':''}" style="aspect-ratio:${r||p.cd[0]+'/'+p.cd[1]}">${p.lock?'<span class="lock">Confidential</span>':''}<img src="img/${p.cv}.jpg${IV}" alt="${esc(p.lock?'Blurred preview of a confidential project':p.c+' '+p.t)}" loading="lazy"></div>`;
 const card=(p,r)=>`<a class="card" href="#p-${p.id}">${cover(p,r)}<p>${esc(p.t)}<br><span class="g">${esc(p.c)}</span></p></a>`;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VT=f=>document.startViewTransition&&!RM?document.startViewTransition(f):f();
@@ -419,7 +421,7 @@ function moreHTML(x){
   if(p.lock)return `<p class="bl">This project is confidential. David shares it on request.</p><div class="mt"><span>${esc(p.c)}</span><a class="go" href="#p-${p.id}">Request access &rarr;</a></div>`;
   const pics=p.g.map((d,k)=>({src:p.id+'/'+String(k).padStart(2,'0'),w:d[0]/d[1]})).filter((o,k)=>o.src!==x.i&&(x.i||k>0)&&(!x.only||x.only.includes(k))&&!(p.vd&&(p.hide||[]).includes(k)));
   if(x.only){const at=o=>x.only.indexOf(+o.src.split('/').pop());pics.sort((a,b)=>at(a)-at(b))}
-  const th=pics.length?`<div class="th">${pics.map((o,k)=>`<button type="button" class="tb${(p.whole||[]).includes(+o.src.split('/').pop())?' wh':''}" data-p="${p.id}" data-k="${+o.src.split('/').pop()}"${x.only?` data-only="${x.only}"`:''} aria-label="Enlarge picture ${k+1} of ${esc(p.t)}"><img src="img/${o.src}.jpg" alt="${esc(p.t)}, picture ${k+1}" loading="lazy"></button>`).join('')}</div>`:'';
+  const th=pics.length?`<div class="th">${pics.map((o,k)=>`<button type="button" class="tb${(p.whole||[]).includes(+o.src.split('/').pop())?' wh':''}" data-p="${p.id}" data-k="${+o.src.split('/').pop()}"${x.only?` data-only="${x.only}"`:''} aria-label="Enlarge picture ${k+1} of ${esc(p.t)}"><img src="img/${o.src}.jpg${IV}" alt="${esc(p.t)}, picture ${k+1}" loading="lazy"></button>`).join('')}</div>`:'';
   const meta=[p.c,p.y?(p.est?'c. ':'')+p.y:'',p.r,p.aw].filter(Boolean).map(esc).join('<br>');
   const tx=!x.end?p.tx:p.full?[...p.tx.slice(0,-1),x.end]:[blurb(p.tx[0]),x.end].filter(Boolean);
   return ((p.full||x.end)&&tx.length?`<div class="bl">${tx.map(t=>`<p>${md(t)}</p>`).join('')}</div>`:tx[0]?`<p class="bl">${esc(blurb(tx[0]))}</p>`:"")+`<div class="mt"><span>${meta}</span></div>`+(p.vb?film(p,'',p.vb):'')+th;
@@ -456,7 +458,7 @@ document.querySelectorAll('.car').forEach((el,gi)=>{
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.t!==tab)VT(()=>{tab=b.dataset.t;works()})};
 $('#flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;VT(()=>{if(b.dataset.e)era=b.dataset.e;if(b.dataset.o)old=b.dataset.o==='1';works()})};
 const peek=$('#peek');
-$('#out').addEventListener('mouseover',e=>{const r=e.target.closest('.row');if(r&&r.dataset.img){peek.src='img/'+r.dataset.img+'.jpg';peek.classList.add('on')}else peek.classList.remove('on')});
+$('#out').addEventListener('mouseover',e=>{const r=e.target.closest('.row');if(r&&r.dataset.img){peek.src='img/'+r.dataset.img+'.jpg'+IV;peek.classList.add('on')}else peek.classList.remove('on')});
 $('#out').addEventListener('mouseleave',()=>peek.classList.remove('on'));
 let px=0,py=0,tx=0,ty=0;
 addEventListener('mousemove',e=>{tx=Math.min(e.clientX+24,innerWidth-320);ty=Math.min(e.clientY+16,innerHeight-peek.offsetHeight-16);if(!peek.classList.contains('on')){px=tx;py=ty}});
@@ -539,7 +541,7 @@ addEventListener('hashchange',route);route();
 (function(){
   const lb=$('#lb'),li=$('#lbi');let P=null,L=[],K=0,back=null;
   const pad=k=>String(k).padStart(2,'0');
-  const draw=()=>{li.src='img/'+P.id+'/'+pad(L[K])+'.jpg';li.alt=P.t+', picture '+(K+1);$('#lbt').textContent=P.t;$('#lbn').textContent=(K+1)+' / '+L.length;const one=L.length<2;$('#lbp').hidden=one;$('#lbnx').hidden=one};
+  const draw=()=>{li.src='img/'+P.id+'/'+pad(L[K])+'.jpg'+IV;li.alt=P.t+', picture '+(K+1);$('#lbt').textContent=P.t;$('#lbn').textContent=(K+1)+' / '+L.length;const one=L.length<2;$('#lbp').hidden=one;$('#lbnx').hidden=one};
   const open=(p,k,from)=>{P=p;L=from.dataset.only?from.dataset.only.split(',').map(Number):p.g.map((_,j)=>j).filter(j=>!(p.vd&&(p.hide||[]).includes(j)));K=Math.max(0,L.indexOf(k));back=from;draw();lb.hidden=false;document.documentElement.style.overflow='hidden';$('#lbx').focus({preventScroll:true})};
   const close=()=>{lb.hidden=true;document.documentElement.style.overflow='';if(back)back.focus({preventScroll:true})};
   const step=d=>{K=(K+d+L.length)%L.length;draw()};
