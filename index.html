@@ -216,6 +216,8 @@ body.at-work.named header .home{visibility:visible}body.at-work.named .name{visi
 .facts+.films{margin-top:-40px}
 .copy{padding-bottom:56px}.copy a{border-bottom:1px solid currentColor}.copy+.films{margin-top:-24px}
 .copy .todo{font-size:14px;letter-spacing:0;color:var(--soft);background:var(--tint);padding:10px 12px}
+.vid{position:relative;aspect-ratio:16/9;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.car .mi .vid{grid-column:1/-1}.pj .vid{margin-bottom:24px}.pj .facts+.vid{margin-top:-24px}
 .films{display:flex;flex-wrap:wrap;gap:6px 18px;padding-bottom:72px}
 .films a{border-bottom:1px solid var(--ink);padding-bottom:1px}.films a:hover{color:var(--soft);border-color:var(--soft)}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:96px;align-items:start}
@@ -408,6 +410,8 @@ const S=window.SAMPLES||[],byId=Object.fromEntries(P.map(p=>[p.id,p]));
 $('#cars').innerHTML=S.map((g,gi)=>`<div class="car" data-g="${gi}"><h3>${esc(g.k)}</h3>${g.d?`<p class="sd">${esc(g.d)}</p>`:''}<div class="fr"><button class="st" type="button" aria-label="${esc(g.k)} samples. Click to show more about this project" aria-expanded="false" aria-controls="more-${gi}">${g.s.map((x,j)=>{const p=byId[x.p];const src=x.i||p.cv;return `<img src="img/${src}.jpg" alt="${esc(p.lock?'Blurred preview of a confidential project':p.c+' '+p.t)}" class="${j?'':'on'} ${x.fit==='contain'?'ct':''} ${p.lock?'lk':''}"${x.pos||x.bg?` style="${x.pos?`object-position:${x.pos};`:''}${x.bg?`background:${x.bg};padding:0`:''}"`:''} loading="${gi<2?'eager':'lazy'}">`}).join('')}</button><button class="ar l" type="button" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ar r" type="button" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><p class="cap"><a href="#p-${g.s[0].p}">${esc(byId[g.s[0].p].t)}</a><span class="cr"><button class="n" type="button" aria-label="Next picture">1 / ${g.s.length}</button><button class="x" type="button" aria-controls="more-${gi}" hidden>Close &#x2715;</button></span></p><div class="more" id="more-${gi}"><div><div class="mi"></div></div></div></div>`).join('');
 const md=t=>esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
 const blurb=t=>{if(!t)return'';const m=t.match(/[^.!?]+[.!?]+["”]?\s*/g)||[t];let o='';for(const x of m){if(o&&(o+x).length>460)break;o+=x}return o.trim()};
+const film=p=>p.vd?`<div class="vid"><iframe src="https://player.vimeo.com/video/${p.vd[0]}?autopause=0&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="${esc(p.vd[1])}" allowfullscreen loading="lazy"></iframe></div>`:'';
+const stopFilms=root=>root.querySelectorAll('.vid iframe').forEach(f=>{const s=f.src;f.src=s});
 function moreHTML(x){
   const p=byId[x.p];
   if(p.lock)return `<p class="bl">This project is confidential. David shares it on request.</p><div class="mt"><span>${esc(p.c)}</span><a class="go" href="#p-${p.id}">Request access &rarr;</a></div>`;
@@ -416,7 +420,7 @@ function moreHTML(x){
   const th=pics.length?`<div class="th">${pics.map((o,k)=>`<button type="button" class="tb${(p.whole||[]).includes(+o.src.split('/').pop())?' wh':''}" data-p="${p.id}" data-k="${+o.src.split('/').pop()}"${x.only?` data-only="${x.only}"`:''} aria-label="Enlarge picture ${k+1} of ${esc(p.t)}"><img src="img/${o.src}.jpg" alt="${esc(p.t)}, picture ${k+1}" loading="lazy"></button>`).join('')}</div>`:'';
   const meta=[p.c,p.y?(p.est?'c. ':'')+p.y:'',p.r].filter(Boolean).map(esc).join('<br>');
   const tx=!x.end?p.tx:p.full?[...p.tx.slice(0,-1),x.end]:[blurb(p.tx[0]),x.end].filter(Boolean);
-  return ((p.full||x.end)&&tx.length?`<div class="bl">${tx.map(t=>`<p>${md(t)}</p>`).join('')}</div>`:tx[0]?`<p class="bl">${esc(blurb(tx[0]))}</p>`:"")+`<div class="mt"><span>${meta}</span></div>`+th;
+  return ((p.full||x.end)&&tx.length?`<div class="bl">${tx.map(t=>`<p>${md(t)}</p>`).join('')}</div>`:tx[0]?`<p class="bl">${esc(blurb(tx[0]))}</p>`:"")+`<div class="mt"><span>${meta}</span></div>`+film(p)+th;
 }
 document.querySelectorAll('.car').forEach((el,gi)=>{
   const g=S[gi],ims=el.querySelectorAll('.st img'),a=el.querySelector('.cap a'),n=el.querySelector('.n'),b=el.querySelector('.st'),mi=el.querySelector('.mi');let i=0,paused=false;
@@ -426,7 +430,7 @@ document.querySelectorAll('.car').forEach((el,gi)=>{
     nx.classList.add('on');const p=byId[g.s[i].p];a.href='#p-'+p.id;a.textContent=p.t;n.textContent=(i+1)+' / '+ims.length;lock.hidden=!p.lock;if(paused)mi.innerHTML=moreHTML(g.s[i])};
   show(0);
   const x=el.querySelector('.x');
-  const tog=v=>{paused=v;if(paused)mi.innerHTML=moreHTML(g.s[i]);el.classList.toggle('open',paused);b.setAttribute('aria-expanded',paused);x.hidden=!paused};
+  const tog=v=>{paused=v;if(paused)mi.innerHTML=moreHTML(g.s[i]);else stopFilms(mi);el.classList.toggle('open',paused);b.setAttribute('aria-expanded',paused);x.hidden=!paused};
   let sx=null,sy=0,swiped=false;
   b.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;swiped=false});
   b.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){swiped=true;last=Date.now();show(i+(dx<0?1:-1),dx<0?1:-1)}});
@@ -479,7 +483,7 @@ function project(p){
   }
   const facts=[['Client',p.c],['Role',p.r],['Year',p.y],['Recognition',p.aw]].filter(f=>f[1]).map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('');
   const copy=p.tx.length?`<div class="copy">${(p.full?p.tx:[blurb(p.tx[0])]).map(t=>`<p>${md(t)}</p>`).join('')}</div>`:'';
-  const films=p.fm.length?`<div class="films">${p.fm.map((u,k)=>`<a href="${u}" target="_blank" rel="noopener">Watch the film${p.fm.length>1?' '+(k+1):''} &nearr;</a>`).join('')}</div>`:'';
+  const films=p.vd?film(p):p.fm.length?`<div class="films">${p.fm.map((u,k)=>`<a href="${u}" target="_blank" rel="noopener">Watch the film${p.fm.length>1?' '+(k+1):''} &nearr;</a>`).join('')}</div>`:'';
   const lead=p.g.length?img(p.id+'/00',p.c+' '+p.t,p.g[0],'w'):'';
   const rest=p.g.slice(1).map((d,k)=>(p.hide||[]).includes(k+1)?'':img(p.id+'/'+String(k+1).padStart(2,'0'),p.t+', image '+(k+2),d,((Array.isArray(p.wide)?p.wide.includes(k+1):p.wide)||d[0]/d[1]>=1.9)?'w':'')).join('');
   $('#pj').innerHTML=head+`<div class="gal" style="padding-bottom:0">${lead}</div><dl class="facts">${facts}</dl>${copy}${films}<div class="gal">${rest}</div>`+next;
@@ -511,7 +515,8 @@ function route(){
   curV=v;curP=p?p.id:null;
   const apply=async()=>{
     if(h==='timeline'&&tab!=='time'){tab='time';works()}
-    if(p)project(p);
+    if(p)project(p);else $('#pj').querySelectorAll('.vid').forEach(f=>f.remove());
+    if(v!=='work')stopFilms($('#cars'));
     document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
     document.querySelectorAll('nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+(p?'work':v);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
     document.body.classList.toggle('at-work',v==='work');
