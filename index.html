@@ -217,7 +217,7 @@ body.at-work.named header .home{visibility:visible}body.at-work.named .name{visi
 .copy{padding-bottom:56px}.copy a{border-bottom:1px solid currentColor}.copy+.films{margin-top:-24px}
 .copy .todo{font-size:14px;letter-spacing:0;color:var(--soft);background:var(--tint);padding:10px 12px}
 .vid{position:relative;aspect-ratio:16/9;background:#000}.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.car .fr .vid{position:absolute;inset:0;aspect-ratio:auto;z-index:2}.car .pb{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;padding:12px 20px 12px 14px;border-radius:99px;background:rgba(255,255,255,.92);color:var(--ink);font-size:15px;white-space:nowrap}.car .pb[hidden]{display:none}.car .pb svg{width:20px;height:20px;fill:currentColor}.car .st:hover .pb{background:#fff}.pj .gal .vid{margin:0}.pj .vid{margin-bottom:24px}.pj .facts+.vid{margin-top:-24px}
+.car .fr .vid{position:absolute;inset:0;aspect-ratio:auto;z-index:2}.car .pb{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;padding:12px 20px 12px 14px;border-radius:99px;background:rgba(255,255,255,.92);color:var(--ink);font-size:15px;white-space:nowrap}.car .pb[hidden]{display:none}.car .pb svg{width:20px;height:20px;fill:currentColor}.car .st:hover .pb{background:#fff}@media(max-width:600px){.car .ar{width:36px;height:36px;margin-top:-18px}.car .ar.l{left:5px}.car .ar.r{right:5px}.car .pb{padding:12px}.car .pb span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}.pj .gal .vid{margin:0}.pj .vid{margin-bottom:24px}.pj .facts+.vid{margin-top:-24px}
 .films{display:flex;flex-wrap:wrap;gap:6px 18px;padding-bottom:72px}
 .films a{border-bottom:1px solid var(--ink);padding-bottom:1px}.films a:hover{color:var(--soft);border-color:var(--soft)}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:96px;align-items:start}
@@ -377,7 +377,7 @@ header .home{font-size:17px;line-height:1}
 .side>p,.pitch,.how .tx,.car .bl,.copy,.prose{letter-spacing:0!important;font-weight:400}
 .pitch{line-height:1.25}.how .tx,.car .bl,.copy{line-height:1.35}.prose{line-height:1.3}.side>p{line-height:1.35}
 </style>
-<script src="projects.js?v=d9e24cec"></script>
+<script src="projects.js?v=d561730a"></script>
 <script>
 const ERAS={sbx:'Starbucks',cli:'Clients and startups',oth:'Other'};
 const CATS={places:'Places',things:'Things',brands:'Brands',strategies:'Strategies',interactions:'Interactions'};
@@ -410,12 +410,12 @@ const S=window.SAMPLES||[],byId=Object.fromEntries(P.map(p=>[p.id,p]));
 $('#cars').innerHTML=S.map((g,gi)=>`<div class="car" data-g="${gi}"><h3>${esc(g.k)}</h3>${g.d?`<p class="sd">${esc(g.d)}</p>`:''}<div class="fr"><button class="st" type="button" aria-label="${esc(g.k)} samples. Click to show more about this project" aria-expanded="false" aria-controls="more-${gi}">${g.s.map((x,j)=>{const p=byId[x.p];const src=x.i||p.cv;return `<img src="img/${src}.jpg" alt="${esc(p.lock?'Blurred preview of a confidential project':p.c+' '+p.t)}" class="${j?'':'on'} ${x.fit==='contain'?'ct':''} ${p.lock?'lk':''}"${x.pos||x.bg?` style="${x.pos?`object-position:${x.pos};`:''}${x.bg?`background:${x.bg};padding:0`:''}"`:''} loading="${gi<2?'eager':'lazy'}">`}).join('')}</button><button class="ar l" type="button" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ar r" type="button" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><p class="cap"><a href="#p-${g.s[0].p}">${esc(byId[g.s[0].p].t)}</a><span class="cr"><button class="n" type="button" aria-label="Next picture">1 / ${g.s.length}</button><button class="x" type="button" aria-controls="more-${gi}" hidden>Close &#x2715;</button></span></p><div class="more" id="more-${gi}"><div><div class="mi"></div></div></div></div>`).join('');
 const md=t=>esc(t).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
 const blurb=t=>{if(!t)return'';const m=t.match(/[^.!?]+[.!?]+["”]?\s*/g)||[t];let o='';for(const x of m){if(o&&(o+x).length>460)break;o+=x}return o.trim()};
-const film=(p,c='')=>p.vd?`<div class="vid ${c}"><video src="video/${p.vd[0]}.mp4" poster="video/${p.vd[0]}.jpg" controls playsinline preload="none" aria-label="${esc(p.vd[1])}"></video></div>`:'';
+const film=(p,c='')=>p.vd?`<div class="vid ${c}"><video src="video/${p.vd[0]}.mp4" poster="video/${p.vd[0]}-cover.jpg" controls playsinline preload="none" aria-label="${esc(p.vd[1])}"></video></div>`:'';
 const stopFilms=root=>root.querySelectorAll('.vid video').forEach(v=>v.pause());
 function moreHTML(x){
   const p=byId[x.p];
   if(p.lock)return `<p class="bl">This project is confidential. David shares it on request.</p><div class="mt"><span>${esc(p.c)}</span><a class="go" href="#p-${p.id}">Request access &rarr;</a></div>`;
-  const pics=p.g.map((d,k)=>({src:p.id+'/'+String(k).padStart(2,'0'),w:d[0]/d[1]})).filter((o,k)=>o.src!==x.i&&(x.i||k>0)&&(!x.only||x.only.includes(k)));
+  const pics=p.g.map((d,k)=>({src:p.id+'/'+String(k).padStart(2,'0'),w:d[0]/d[1]})).filter((o,k)=>o.src!==x.i&&(x.i||k>0)&&(!x.only||x.only.includes(k))&&!(p.vd&&(p.hide||[]).includes(k)));
   if(x.only){const at=o=>x.only.indexOf(+o.src.split('/').pop());pics.sort((a,b)=>at(a)-at(b))}
   const th=pics.length?`<div class="th">${pics.map((o,k)=>`<button type="button" class="tb${(p.whole||[]).includes(+o.src.split('/').pop())?' wh':''}" data-p="${p.id}" data-k="${+o.src.split('/').pop()}"${x.only?` data-only="${x.only}"`:''} aria-label="Enlarge picture ${k+1} of ${esc(p.t)}"><img src="img/${o.src}.jpg" alt="${esc(p.t)}, picture ${k+1}" loading="lazy"></button>`).join('')}</div>`:'';
   const meta=[p.c,p.y?(p.est?'c. ':'')+p.y:'',p.r].filter(Boolean).map(esc).join('<br>');
@@ -425,7 +425,7 @@ function moreHTML(x){
 document.querySelectorAll('.car').forEach((el,gi)=>{
   const g=S[gi],ims=el.querySelectorAll('.st img'),a=el.querySelector('.cap a'),n=el.querySelector('.n'),b=el.querySelector('.st'),mi=el.querySelector('.mi');let i=0,paused=false;
   const lock=document.createElement('span');lock.className='lock';lock.textContent='Confidential';b.prepend(lock);
-  const fr=el.querySelector('.fr'),pb=document.createElement('span');pb.className='pb';pb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play film';b.append(pb);
+  const fr=el.querySelector('.fr'),pb=document.createElement('span');pb.className='pb';pb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Play film</span>';b.append(pb);
   const unfilm=()=>fr.querySelectorAll('.vid').forEach(f=>{f.firstChild.pause();f.remove()});
   const playFilm=()=>{const p=byId[g.s[i].p];if(!p.vd)return;unfilm();b.insertAdjacentHTML('afterend',film(p));const v=fr.querySelector('video');v.play().catch(()=>{})};
   const show=(k,d=1)=>{unfilm();const pv=ims[i];ims.forEach(m=>m.classList.remove('out','outr','from-l'));i=(k+ims.length)%ims.length;const nx=ims[i];
@@ -488,7 +488,7 @@ function project(p){
   const copy=p.tx.length?`<div class="copy">${(p.full?p.tx:[blurb(p.tx[0])]).map(t=>`<p>${md(t)}</p>`).join('')}</div>`:'';
   const films=p.vd?'':(p.fm.length?`<div class="films">${p.fm.map((u,k)=>`<a href="${u}" target="_blank" rel="noopener">Watch the film${p.fm.length>1?' '+(k+1):''} &nearr;</a>`).join('')}</div>`:'');
   const lead=p.vd?film(p,'ph w'):p.g.length?img(p.id+'/00',p.c+' '+p.t,p.g[0],'w'):'';
-  const rest=(p.vd&&p.g.length?img(p.id+'/00',p.c+' '+p.t,p.g[0],'w'):'')+p.g.slice(1).map((d,k)=>(p.hide||[]).includes(k+1)?'':img(p.id+'/'+String(k+1).padStart(2,'0'),p.t+', image '+(k+2),d,((Array.isArray(p.wide)?p.wide.includes(k+1):p.wide)||d[0]/d[1]>=1.9)?'w':'')).join('');
+  const rest=(p.vd&&p.g.length&&!(p.hide||[]).includes(0)?img(p.id+'/00',p.c+' '+p.t,p.g[0],'w'):'')+p.g.slice(1).map((d,k)=>(p.hide||[]).includes(k+1)?'':img(p.id+'/'+String(k+1).padStart(2,'0'),p.t+', image '+(k+2),d,((Array.isArray(p.wide)?p.wide.includes(k+1):p.wide)||d[0]/d[1]>=1.9)?'w':'')).join('');
   $('#pj').innerHTML=head+`<div class="gal" style="padding-bottom:0">${lead}</div><dl class="facts">${facts}</dl>${copy}${films}<div class="gal">${rest}</div>`+next;
   {const d=p.g[0];if(d&&d[0]<d[1]){const l=$('#pj .gal .ph');if(l)l.style.width=`min(100%, calc(85vh * ${d[0]/d[1]}))`}}
 }
