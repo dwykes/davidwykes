@@ -217,7 +217,7 @@ body.at-work.named header .home{visibility:visible}body.at-work.named .name{visi
 .copy{padding-bottom:56px}.copy a{border-bottom:1px solid currentColor}.copy+.films{margin-top:-24px}
 .copy .todo{font-size:14px;letter-spacing:0;color:var(--soft);background:var(--tint);padding:10px 12px}
 .vid{position:relative;aspect-ratio:16/9;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.car .mi .vid{grid-column:1/-1}.pj .vid{margin-bottom:24px}.pj .facts+.vid{margin-top:-24px}
+.car .mi .vid{grid-column:1/-1}.pj .vid{margin-bottom:16px}.pj .facts+.vid{margin-top:-24px}
 .films{display:flex;flex-wrap:wrap;gap:6px 18px;padding-bottom:72px}
 .films a{border-bottom:1px solid var(--ink);padding-bottom:1px}.films a:hover{color:var(--soft);border-color:var(--soft)}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:96px;align-items:start}
@@ -483,7 +483,7 @@ function project(p){
   }
   const facts=[['Client',p.c],['Role',p.r],['Year',p.y],['Recognition',p.aw]].filter(f=>f[1]).map(f=>`<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('');
   const copy=p.tx.length?`<div class="copy">${(p.full?p.tx:[blurb(p.tx[0])]).map(t=>`<p>${md(t)}</p>`).join('')}</div>`:'';
-  const films=p.vd?film(p):p.fm.length?`<div class="films">${p.fm.map((u,k)=>`<a href="${u}" target="_blank" rel="noopener">Watch the film${p.fm.length>1?' '+(k+1):''} &nearr;</a>`).join('')}</div>`:'';
+  const films=film(p)+(p.fm.length?`<div class="films">${p.fm.map((u,k)=>`<a href="${u}" target="_blank" rel="noopener">Watch the film${p.fm.length>1?' '+(k+1):''} &nearr;</a>`).join('')}</div>`:'');
   const lead=p.g.length?img(p.id+'/00',p.c+' '+p.t,p.g[0],'w'):'';
   const rest=p.g.slice(1).map((d,k)=>(p.hide||[]).includes(k+1)?'':img(p.id+'/'+String(k+1).padStart(2,'0'),p.t+', image '+(k+2),d,((Array.isArray(p.wide)?p.wide.includes(k+1):p.wide)||d[0]/d[1]>=1.9)?'w':'')).join('');
   $('#pj').innerHTML=head+`<div class="gal" style="padding-bottom:0">${lead}</div><dl class="facts">${facts}</dl>${copy}${films}<div class="gal">${rest}</div>`+next;
