@@ -420,7 +420,7 @@ function moreHTML(x){
   const pics=p.g.map((d,k)=>({src:p.id+'/'+String(k).padStart(2,'0'),w:d[0]/d[1]})).filter((o,k)=>o.src!==x.i&&(x.i||k>0)&&(!x.only||x.only.includes(k))&&!(p.vd&&(p.hide||[]).includes(k)));
   if(x.only){const at=o=>x.only.indexOf(+o.src.split('/').pop());pics.sort((a,b)=>at(a)-at(b))}
   const th=pics.length?`<div class="th">${pics.map((o,k)=>`<button type="button" class="tb${(p.whole||[]).includes(+o.src.split('/').pop())?' wh':''}" data-p="${p.id}" data-k="${+o.src.split('/').pop()}"${x.only?` data-only="${x.only}"`:''} aria-label="Enlarge picture ${k+1} of ${esc(p.t)}"><img src="img/${o.src}.jpg" alt="${esc(p.t)}, picture ${k+1}" loading="lazy"></button>`).join('')}</div>`:'';
-  const meta=[p.c,p.y?(p.est?'c. ':'')+p.y:'',p.r].filter(Boolean).map(esc).join('<br>');
+  const meta=[p.c,p.y?(p.est?'c. ':'')+p.y:'',p.r,p.aw].filter(Boolean).map(esc).join('<br>');
   const tx=!x.end?p.tx:p.full?[...p.tx.slice(0,-1),x.end]:[blurb(p.tx[0]),x.end].filter(Boolean);
   return ((p.full||x.end)&&tx.length?`<div class="bl">${tx.map(t=>`<p>${md(t)}</p>`).join('')}</div>`:tx[0]?`<p class="bl">${esc(blurb(tx[0]))}</p>`:"")+`<div class="mt"><span>${meta}</span></div>`+film(p,'',p.vb)+th;
 }
