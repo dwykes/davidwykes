@@ -422,7 +422,7 @@ function moreHTML(x){
   const th=pics.length?`<div class="th">${pics.map((o,k)=>`<button type="button" class="tb${(p.whole||[]).includes(+o.src.split('/').pop())?' wh':''}" data-p="${p.id}" data-k="${+o.src.split('/').pop()}"${x.only?` data-only="${x.only}"`:''} aria-label="Enlarge picture ${k+1} of ${esc(p.t)}"><img src="img/${o.src}.jpg" alt="${esc(p.t)}, picture ${k+1}" loading="lazy"></button>`).join('')}</div>`:'';
   const meta=[p.c,p.y?(p.est?'c. ':'')+p.y:'',p.r,p.aw].filter(Boolean).map(esc).join('<br>');
   const tx=!x.end?p.tx:p.full?[...p.tx.slice(0,-1),x.end]:[blurb(p.tx[0]),x.end].filter(Boolean);
-  return ((p.full||x.end)&&tx.length?`<div class="bl">${tx.map(t=>`<p>${md(t)}</p>`).join('')}</div>`:tx[0]?`<p class="bl">${esc(blurb(tx[0]))}</p>`:"")+`<div class="mt"><span>${meta}</span></div>`+film(p,'',p.vb)+th;
+  return ((p.full||x.end)&&tx.length?`<div class="bl">${tx.map(t=>`<p>${md(t)}</p>`).join('')}</div>`:tx[0]?`<p class="bl">${esc(blurb(tx[0]))}</p>`:"")+`<div class="mt"><span>${meta}</span></div>`+(p.vb?film(p,'',p.vb):'')+th;
 }
 document.querySelectorAll('.car').forEach((el,gi)=>{
   const g=S[gi],ims=el.querySelectorAll('.st img'),a=el.querySelector('.cap a'),n=el.querySelector('.n'),b=el.querySelector('.st'),mi=el.querySelector('.mi');let i=0,paused=false,last=0,vis=false;
