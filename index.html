@@ -378,7 +378,7 @@ header .home{font-size:17px;line-height:1}
 .side>p,.pitch,.how .tx,.car .bl,.copy,.prose{letter-spacing:0!important;font-weight:400}
 .pitch{line-height:1.25}.how .tx,.car .bl,.copy{line-height:1.35}.prose{line-height:1.3}.side>p{line-height:1.35}
 </style>
-<script src="projects.js?v=a8e71501"></script>
+<script src="projects.js?v=f65e2115"></script>
 <script>
 const ERAS={sbx:'Starbucks',cli:'Clients and startups',oth:'Other'};
 const CATS={places:'Places',things:'Things',brands:'Brands',strategies:'Strategies',interactions:'Interactions'};
@@ -466,6 +466,8 @@ addEventListener('mousemove',e=>{tx=Math.min(e.clientX+24,innerWidth-320);ty=Mat
 (function glide(){px+=(tx-px)*(RM?1:.16);py+=(ty-py)*(RM?1:.16);peek.style.transform=`translate(${px}px,${py}px)`;requestAnimationFrame(glide)})();
 works();
 
+// p.first: picture number to show first in the gallery
+const lift=(p,a)=>p.first?[a[p.first-1],...a.filter((_,k)=>k!==p.first-1)]:a;
 function project(p){
   const i=P.indexOf(p),n=P[(i+1)%P.length];
   const head=`<a class="back" href="#work">&larr; All work</a><h1>${(([m,...r])=>esc(m)+(r.length?` <span class="sub">${esc(r.join(' - '))}</span>`:''))(p.t.split(' - '))}</h1>`;
@@ -494,7 +496,7 @@ function project(p){
   const copy=p.tx.length?`<div class="copy">${(p.full?p.tx:[blurb(p.tx[0])]).map(t=>`<p>${md(t)}</p>`).join('')}</div>`:'';
   const films=p.vd?'':p.vb?film(p,'',p.vb):(p.fm.length?`<div class="films">${p.fm.map((u,k)=>`<a href="${u}" target="_blank" rel="noopener">Watch the film${p.fm.length>1?' '+(k+1):''} &nearr;</a>`).join('')}</div>`:'');
   const lead=p.vd?film(p,'ph w'):p.ld?img(p.ld[0],p.c+' '+p.t+', animated logo',p.ld.slice(1),'w'):p.g.length?img(p.id+'/00',p.c+' '+p.t,p.g[0],'w'):'';
-  const rest=(p.vd&&p.g.length&&!(p.hide||[]).includes(0)?img(p.id+'/00',p.c+' '+p.t,p.g[0],'w'):p.ld?img(p.id+'/00',p.t+', logo',p.g[0]):'')+p.g.slice(1).map((d,k)=>(p.hide||[]).includes(k+1)?'':img(p.id+'/'+String(k+1).padStart(2,'0'),p.t+', image '+(k+2),d,((Array.isArray(p.wide)?p.wide.includes(k+1):p.wide)||d[0]/d[1]>=1.9)?'w':'')).join('');
+  const rest=(p.vd&&p.g.length&&!(p.hide||[]).includes(0)?img(p.id+'/00',p.c+' '+p.t,p.g[0],'w'):p.ld?img(p.id+'/00',p.t+', logo',p.g[0]):'')+lift(p,p.g.slice(1).map((d,k)=>(p.hide||[]).includes(k+1)?'':img(p.id+'/'+String(k+1).padStart(2,'0'),p.t+', image '+(k+2),d,((Array.isArray(p.wide)?p.wide.includes(k+1):p.wide)||d[0]/d[1]>=1.9)?'w':''))).join('');
   $('#pj').innerHTML=head+`<div class="gal" style="padding-bottom:0">${lead}</div><dl class="facts">${facts}</dl>${copy}${films}<div class="gal">${rest}</div>`+next;
   {const d=p.g[0];if(d&&d[0]<d[1]){const l=$('#pj .gal .ph');if(l)l.style.width=`min(100%, calc(85vh * ${d[0]/d[1]}))`}}
 }
