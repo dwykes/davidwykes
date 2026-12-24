@@ -352,11 +352,12 @@ textarea{min-height:84px;resize:vertical}
           <div><span class="g">Based</span><span>Seattle</span></div>
         </div>
         <form id="cform" novalidate style="max-width:460px;margin-top:40px">
-          <label for="c-name">Your name<input id="c-name" autocomplete="name"></label>
-          <label for="c-email">Email<input id="c-email" type="email" autocomplete="email"></label>
-          <label for="c-note">What would you like to talk about?<textarea id="c-note"></textarea></label>
+          <label for="c-name">Your name<input id="c-name" name="name" autocomplete="name" required></label>
+          <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
+          <label for="c-note">What would you like to talk about?<textarea id="c-note" name="message" required></textarea></label>
+          <input id="c-hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <button class="btn">Send message</button>
-          <p class="msg" id="c-msg" hidden>Thanks. This form isn't connected yet, so please email dhwykes@gmail.com directly.</p>
+          <p class="msg" id="c-msg" role="status" hidden></p>
         </form>
       </div>
     </div>
@@ -571,7 +572,21 @@ $('#sform').onsubmit=async e=>{e.preventDefault();const m=$('#s-msg');
       document.body.classList.remove('locked');$('#agate').hidden=true;$('#abody').hidden=false;curV=null;route();watch(document);
     }else{m.textContent="That password didn't work. Please try again.";m.hidden=false}
   }catch(err){m.textContent='Please email dhwykes@gmail.com for access.';m.hidden=false}};
-$('#cform').onsubmit=e=>{e.preventDefault();$('#c-msg').hidden=false};
+$('#cform').onsubmit=async e=>{e.preventDefault();
+  const f=e.target,m=$('#c-msg'),b=f.querySelector('.btn'),v=n=>f.elements[n].value.trim();
+  const say=h=>{m.innerHTML=h;m.hidden=false};
+  if(!v('name')||!v('message')){say('Please add your name and a message.');f.elements[v('name')?'message':'name'].focus();return}
+  if(!/^\S+@\S+\.\S+$/.test(v('email'))){say('Please check your email address so David can reply.');f.elements.email.focus();return}
+  if(f.elements._honey.value||b.disabled)return;
+  const label=b.textContent;b.disabled=true;b.textContent='Sending...';m.hidden=true;
+  try{
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+    const r=await fetch('https://formsubmit.co/ajax/dhwykes@gmail.com',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:v('name'),email:v('email'),message:v('message'),_subject:'Portfolio message from '+v('name'),_template:'box'})});
+    clearTimeout(t);const j=await r.json();
+    if(!r.ok||String(j.success)!=='true')throw 0;
+    f.reset();say('Thanks. Your message is on its way to David.');
+  }catch(err){say("Sorry, that didn't send. Please email "+`<a href="mailto:dhwykes@gmail.com?subject=${encodeURIComponent('Portfolio message from '+v('name'))}&body=${encodeURIComponent(v('message'))}" style="border-bottom:1px solid">dhwykes@gmail.com</a> instead.`)}
+  b.disabled=false;b.textContent=label};
 </script>
 </body>
 </html>
