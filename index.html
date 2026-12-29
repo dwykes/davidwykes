@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&display=swap" rel="stylesheet">
 <style>
 /* Plan: gallery-white and black grotesk. An oversized name, pictures packed tight, small medium-weight labels, grey for whatever isn't selected. */
-:root{--bg:#fff;--ink:#000;--mute:#A8A8A8;--soft:#6B6B6B;--line:#E4E4E4;--tint:#F3F3F1;--f:"IBM Plex Mono",ui-monospace,Menlo,Consolas,"Courier New",monospace}
+:root{--bg:#fff;--ink:#000;--mute:#757575;--soft:#6B6B6B;--line:#E4E4E4;--tint:#F3F3F1;--f:"IBM Plex Mono",ui-monospace,Menlo,Consolas,"Courier New",monospace}
 :root{color-scheme:light}
 *{box-sizing:border-box}html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.35 var(--f);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
@@ -179,7 +179,7 @@ body.at-work.named header .home{visibility:visible}body.at-work.named .name{visi
     </div>
     <div>
       <div class="pitch">
-        <p>I turn a company's ambitions into things customers can see, feel and choose. I build and lead teams that find the idea worth betting on, prototyping, testing and iterating until it's too compelling to say no to. I work with teams to define and develop the design systems and tools that let it scale.</p>
+        <p>I turn a company's ambitions into things customers can see, feel and choose. I build and lead teams that find the idea worth betting on, prototyping, testing and iterating until it's too compelling to say no to. I work with teams to define and develop the design systems and tools that let&nbsp;it&nbsp;scale.</p>
       </div>
       <div class="wall sgate" id="sgate">
         <p>This portfolio is password protected. Email <a href="mailto:dhwykes@gmail.com">dhwykes@gmail.com</a> to ask for access.</p>
@@ -375,7 +375,8 @@ h1,h2,h3,.tabs button,.next strong,header .home{font-family:var(--serif)!importa
 .name{letter-spacing:-.035em!important;line-height:.92}
 header .home{font-size:17px;line-height:1}
 /* Body copy: typewriter-style mono. Letters are wide, so sizes run smaller and lines looser than a normal text face */
-.side>p,.pitch,.how .tx,.car .bl,.copy,.prose{letter-spacing:0!important;font-weight:400}
+.side>p,.pitch,.how .tx,.car .bl,.copy,.prose{letter-spacing:0!important;font-weight:400;text-wrap:pretty}
+.pitch{text-wrap:balance}
 body{font-size:13px;line-height:1.45}
 @media(max-width:385px){header nav{gap:7px!important;font-size:12px!important}header .home{font-size:15px}}
 .side>p{font-size:clamp(14px,1.18vw,16px);line-height:1.5;max-width:none}
