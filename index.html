@@ -67,10 +67,11 @@ body.at-work.named header .home{visibility:visible}body.at-work.named .name{visi
 @media (prefers-reduced-motion:reduce){.name{position:static;scale:1;translate:none}body.at-work header .home{visibility:visible}.rv{clip-path:none}.rv img{scale:1}.rt{opacity:1;transform:none}}
 @keyframes up{from{transform:translateY(.12em);opacity:0}}
 .cols{display:grid;gap:72px;padding-bottom:clamp(80px,12vw,180px)}
-@media(min-width:900px){.cols{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}.cols>:last-child{grid-column:span 3}.side{position:sticky;top:76px;align-self:start}}
+@media(min-width:600px){.cols{grid-template-columns:clamp(150px,25%,210px) minmax(0,1fr);gap:clamp(24px,3.5vw,32px)}.side{position:sticky;top:76px;align-self:start}}
+@media(min-width:900px){.cols{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}.cols>:last-child{grid-column:span 3}}
 .side .ph{aspect-ratio:1/1;width:calc(50% - 10px)}
 .side>p.lbl{visibility:hidden;font-size:14px;line-height:1.3;letter-spacing:0;margin:0 0 14px}
-@media(min-width:900px){.side .ph{width:100%}}
+@media(min-width:600px){.side .ph{width:100%}}
 .side>p{font-size:clamp(17px,1.4vw,19px);line-height:1.22;letter-spacing:-.012em;max-width:19em;margin:20px 0 28px}
 .side .links{display:grid;gap:4px}
 .side .links a{color:var(--mute)}.side .links a:hover{color:var(--ink)}
