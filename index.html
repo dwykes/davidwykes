@@ -388,7 +388,7 @@ body{font-size:13px;line-height:1.45}
 .copy{font-size:clamp(14.5px,1.43vw,18.5px);line-height:1.5;max-width:40em}
 .prose{font-size:clamp(15px,1.6vw,22px);line-height:1.5;max-width:40em}
 </style>
-<script src="projects.js?v=f12a1ac5"></script>
+<script src="projects.js?v=63332826"></script>
 <script>
 const ERAS={sbx:'Starbucks',cli:'Clients and startups',oth:'Other'};
 const CATS={places:'Places',things:'Things',brands:'Brands',strategies:'Strategies',interactions:'Interactions'};
@@ -397,7 +397,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const RMQ=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // bump IV when a picture file is replaced, so browsers fetch the new one
-const IV='?i=3';
+const IV='?i=4';
 const pic=s=>/\.gif$/.test(s)?'img/'+(RMQ?s.replace('.gif','-still.jpg'):s):'img/'+s+'.jpg'+IV;
 const img=(src,alt,d,cls)=>`<div class="ph rv ${cls||''}" data-k="${src}" style="aspect-ratio:${d[0]}/${d[1]}"><img src="${pic(src)}" alt="${esc(alt)}" loading="lazy"></div>`;
 const cover=(p,r)=>`<div class="ph rv${p.lock?' locked':''}" data-k="c-${p.id}${r?'-p':''}" style="aspect-ratio:${r||p.cd[0]+'/'+p.cd[1]}">${p.lock?'<span class="lock">Confidential</span>':''}<img src="img/${p.cv}.jpg${IV}" alt="${esc(p.lock?'Blurred preview of a confidential project':p.c+' '+p.t)}" loading="lazy"></div>`;
@@ -441,7 +441,7 @@ function moreHTML(x){
   if(p.lock)return `<p class="bl">This project is confidential. David shares it on request.</p><div class="mt"><span>${esc(p.c)}</span><a class="go" href="#p-${p.id}">Request access &rarr;</a></div>`;
   const pics=p.g.map((d,k)=>({src:p.id+'/'+String(k).padStart(2,'0'),w:d[0]/d[1]})).filter((o,k)=>o.src!==x.i&&(x.i||k>0)&&(!x.only||x.only.includes(k))&&!(p.vd&&(p.hide||[]).includes(k)));
   if(x.only){const at=o=>x.only.indexOf(+o.src.split('/').pop());pics.sort((a,b)=>at(a)-at(b))}
-  const th=pics.length?`<div class="th">${pics.map((o,k)=>`<button type="button" class="tb${(p.whole||[]).includes(+o.src.split('/').pop())?' wh':''}" data-p="${p.id}" data-k="${+o.src.split('/').pop()}"${x.only?` data-only="${x.only}"`:''} aria-label="Enlarge picture ${k+1} of ${esc(p.t)}"><img src="img/${o.src}.jpg${IV}" alt="${esc(p.t)}, picture ${k+1}" loading="lazy"></button>`).join('')}</div>`:'';
+  const th=pics.length?`<div class="th">${pics.map((o,k)=>`<button type="button" class="tb${(p.whole||[]).includes(+o.src.split('/').pop())?' wh':''}" data-p="${p.id}" data-k="${+o.src.split('/').pop()}"${x.only?` data-only="${x.only}"`:''} aria-label="Enlarge picture ${k+1} of ${esc(p.t)}"><img src="img/${o.src}.jpg${IV}" alt="${esc(p.t)}, picture ${k+1}" loading="lazy"${(p.tp||{})[+o.src.split('/').pop()]?` style="object-position:50% ${p.tp[+o.src.split('/').pop()]}%"`:''}></button>`).join('')}</div>`:'';
   const meta=[p.c,p.y?(p.est?'c. ':'')+p.y:'',p.r,p.aw].filter(Boolean).map(esc).join('<br>');
   const tx=!x.end?p.tx:p.full?[...p.tx.slice(0,-1),x.end]:[blurb(p.tx[0]),x.end].filter(Boolean);
   return ((p.full||x.end)&&tx.length?`<div class="bl">${tx.map(t=>`<p>${md(t)}</p>`).join('')}</div>`:tx[0]?`<p class="bl">${esc(blurb(tx[0]))}</p>`:"")+`<div class="mt"><span>${meta}</span></div>`+(p.vb?film(p,'',p.vb):'')+th;
